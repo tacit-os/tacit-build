@@ -35,9 +35,9 @@ depends=('quickshell' 'qt6-declarative' 'qt6-5compat' 'qt6-positioning' 'syntax-
 depends+=('bc' 'playerctl' 'slurp' 'tesseract-data-eng' 'tesseract' 'wtype' 'libqalculate' 'swappy' 'wf-recorder' 'hyprpicker' 'github-cli' 'ddcutil' 'hyprsunset>=0.4.0' 'cava' 'udisks2')
 optdepends=('ydotool: Praxis typing into other windows (with ydotoold running and access to /dev/uinput)'
             'easyeffects: the equaliser')
-makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools' 'python-numpy' 'python-pillow' 'wayland-protocols' 'libglvnd' 'patchelf' "tacit-cef-sdk=$_cef")
+makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools' 'python-numpy' 'python-pillow' 'wayland-protocols' 'libglvnd' 'patchelf' 'nlohmann-json' "tacit-cef-sdk=$_cef")
 # the commit the shell's repo had when this recipe was written; a release names a tag instead
-source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=d4a1040affd0005d4e62cd1ca124958639cc68cc")
+source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=61424dae81634cccf4c435e892bb981d630b5f50")
 sha256sums=('SKIP')
 install=tacit-shell.install
 options=('!debug')

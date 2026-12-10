@@ -23,7 +23,7 @@ depends=('hyprland' 'hypridle' 'matugen' 'hyprlock' 'xdg-desktop-portal-hyprland
 makedepends=('git')
 install=tacit-session.install
 backup=('etc/xdg/kitty/kitty.conf')
-source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=d4a1040affd0005d4e62cd1ca124958639cc68cc")
+source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=61424dae81634cccf4c435e892bb981d630b5f50")
 sha256sums=('SKIP')
 
 package() {
