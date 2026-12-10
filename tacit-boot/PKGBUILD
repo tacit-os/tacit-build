@@ -1,7 +1,7 @@
 # Tacit: the boot splash - one picture from the first frame to the lock screen - and the window frame plugin.
 pkgname=tacit-boot
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Tacit: boot and shutdown splash and window frame"
 arch=('aarch64' 'x86_64')
 url="https://github.com/tacit-os/tacit-boot"
@@ -15,7 +15,7 @@ depends=('libdrm' 'glib2' 'cairo' 'pango' 'libglvnd' 'wayland' 'python' 'python-
 makedepends=('git' 'hyprland' 'pixman' 'pkgconf' 'libinput' 'libxkbcommon' 'wayland' 'cairo' 'pango' 'libglvnd')
 conflicts=('plymouth')
 install=tacit-boot.install
-source=("git+https://github.com/tacit-os/tacit-boot.git#commit=747c14e3a3c18c82eb36aa3227765e7ec7503763")
+source=("git+https://github.com/tacit-os/tacit-boot.git#commit=a1a94cbbb5b30ae4b73a49374c22d336ec5693bd")
 sha256sums=('SKIP')
 options=('!debug')
 
@@ -26,8 +26,8 @@ build() {
 
 package() {
 	cd tacit-boot
-	install -Dm755 tacit-bootd tacit-boot-ground -t "$pkgdir/usr/lib/tacit/"
-	install -Dm755 tacit-ground.so tacit-frame.so libtacit-wl-noop.so -t "$pkgdir/usr/lib/tacit/hyprland/"
+	install -Dm755 tacit-bootd tacit-boot-ground libtacit-wl-noop.so -t "$pkgdir/usr/lib/tacit/"
+	install -Dm755 tacit-ground.so tacit-frame.so -t "$pkgdir/usr/lib/tacit/hyprland/"
 	install -Dm644 tacit-bootd.service tacit-bootd-release.service tacit-shutdown.service \
 		-t "$pkgdir/usr/lib/systemd/system/"
 	install -Dm644 sddm.service.d/*.conf -t "$pkgdir/usr/lib/systemd/system/sddm.service.d/"
