@@ -35,7 +35,8 @@ declare -A clone=(
 	[tacit-shell]=$HOME/.config/quickshell/tacit [tacit-opsis]=$HOME/dev/browser [tacit-agent-host]=$HOME/dev/agent-host [tacit-kit]=$HOME/dev/tacit-kit
 	[tacit-portal]=$HOME/dev/tacit-portal [tacit-boot]=$HOME/dev/tacit-boot [tacit-font]=$HOME/dev/tacit-font
 	[tacit-icons]=$HOME/dev/tacit-icons [tacit-foot]=$HOME/dev/tacit-foot [tacit-text]=$HOME/dev/tacit-text
-	[book4-edge-linux]=$HOME/dev/book4-edge-linux [tacit-kit]=$HOME/dev/tacit-kit
+	[tacit-praxisd]=$HOME/dev/praxisd [tacit-gramma]=$HOME/dev/tacit-fix/wt-pr52-gramma
+	[book4-edge-linux]=$HOME/dev/book4-edge-linux
 )
 
 echo "== the release: tacit $version"
@@ -50,9 +51,10 @@ EOF
 echo "== sources: every pin is pushed and none is behind what was fixed"
 for f in */PKGBUILD; do
 	d=${f%/PKGBUILD}
-	src=$(grep -o 'github.com/ciscobugger/[A-Za-z0-9_.-]*\.git#[a-z]*=[^"]*' "$f" | head -1)
+	src=$(grep -oE 'github\.com/(ciscobugger|tacit-os)/[A-Za-z0-9_.-]*\.git#[a-z]*=[^"]*' "$f" | head -1)
 	[ -n "$src" ] || continue
-	repo=$(sed 's|github.com/ciscobugger/\(.*\)\.git#.*|\1|' <<<"$src")
+	org=$(sed -E 's|github\.com/([^/]+)/.*|\1|' <<<"$src")
+	repo=$(sed -E 's|github\.com/[^/]+/(.*)\.git#.*|\1|' <<<"$src")
 	ref=$(sed 's|.*#[a-z]*=||' <<<"$src"); kind=$(sed 's|.*#\([a-z]*\)=.*|\1|' <<<"$src")
 	ref=$(cd "$d" && bash -c "source PKGBUILD; echo \"$ref\"")
 	c=${clone[$repo]:-}
@@ -64,8 +66,8 @@ for f in */PKGBUILD; do
 	elif [ -z "$(git -C "$c" remote)" ]; then
 		# a clone with no remote is the private history of a published copy (publish-source): the pin is the public
 		# repo's own commit, so it is checked there
-		gh api "repos/ciscobugger/$repo/commits/$ref" --jq .sha >/dev/null 2>&1 && ok "$d: ${ref:0:7} (published)" \
-			|| bad "$d: commit ${ref:0:7} is not on github.com/ciscobugger/$repo"
+		gh api "repos/$org/$repo/commits/$ref" --jq .sha >/dev/null 2>&1 && ok "$d: ${ref:0:7} (published)" \
+			|| bad "$d: commit ${ref:0:7} is not on github.com/$org/$repo"
 		continue
 	else
 		git -C "$c" fetch -q origin 2>/dev/null

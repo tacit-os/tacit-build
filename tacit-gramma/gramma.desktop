@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Gràmma
+GenericName=Mail
+Comment=Read and write mail
+Keywords=mail;email;inbox;gramma;messages;compose;
+Exec=gramma-open
+Icon=mail-unread
+Terminal=false
+Type=Application
+Categories=Network;Email;
+StartupWMClass=gramma
+MimeType=x-scheme-handler/mailto;

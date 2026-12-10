@@ -1,0 +1,9 @@
+post_install() {
+	systemctl --global preset grammad.service gramma-praxis-bridge.service >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+	if (( $(vercmp "$2" 0.1.0-1) < 0 )); then
+		post_install
+	fi
+}

@@ -1,0 +1,66 @@
+# Tacit: Gràmma mail client (Go grammad local cache/sync daemon + Qt6 QML engines + Stratum QML frontend).
+# Ships as an optional package in 1.3 while Gmail OAuth verification is pending; IMAP and SMTP accounts work out of the box.
+pkgname=tacit-gramma
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Tacit: Gràmma mail client"
+arch=('aarch64' 'x86_64')
+url="https://github.com/tacit-os/tacit-gramma"
+license=('GPL-3.0-or-later')
+depends=('tacit-shell>=0.3.0-1' 'quickshell' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'systemd')
+makedepends=('go' 'cmake' 'ninja' 'git' 'qt6-tools')
+install=tacit-gramma.install
+source=("tacit::git+https://github.com/tacit-os/tacit-gramma.git#commit=0d254df67e240663a50e457c4f78c202fddbc8a1"
+        'grammad.service'
+        'gramma-open'
+        'gramma.desktop'
+        '80-tacit-gramma.preset')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+options=('!debug')
+
+build() {
+	cd "$srcdir/tacit/mocks/gramma/backend"
+	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$srcdir/grammad" ./cmd/grammad
+
+	local fe="$srcdir/tacit/mocks/gramma/frontend"
+	for eng in editor-engine html-engine mailbox-engine; do
+		cmake -S "$fe/$eng" -B "$srcdir/build-$eng" -G Ninja \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DGRAMMA_QML_IMPORT_DIR="$srcdir/qml"
+		cmake --build "$srcdir/build-$eng"
+	done
+}
+
+package() {
+	local shell="$pkgdir/usr/share/tacit/shell"
+	local mod="$shell/modules/gramma"
+	local bin="$pkgdir/usr/lib/tacit/bin"
+	install -d "$shell" "$mod" "$bin"
+
+	install -m755 "$srcdir/grammad" "$bin/grammad"
+	install -m755 "$srcdir/gramma-open" "$bin/gramma-open"
+
+	local fe="$srcdir/tacit/mocks/gramma/frontend"
+	# Install gramma.qml at the shell root so qs.modules.stratum and qs.services resolve,
+	# adding import "modules/gramma" for its companion QML files.
+	awk '
+		/^import Gramma\.Mailbox$/ { print; print "import \"modules/gramma\""; next }
+		{ print }
+	' "$fe/gramma.qml" > "$shell/gramma.qml"
+	chmod 644 "$shell/gramma.qml"
+
+	for f in "$fe"/*.qml "$fe"/*.js; do
+		[ -f "$f" ] || continue
+		[ "${f##*/}" = "gramma.qml" ] && continue
+		install -m644 "$f" "$mod/"
+	done
+
+	for m in Editor Html Mailbox; do
+		install -d "$pkgdir/usr/lib/qt6/qml/Gramma/$m"
+		cp -a "$srcdir/qml/Gramma/$m/." "$pkgdir/usr/lib/qt6/qml/Gramma/$m/"
+	done
+
+	install -Dm644 "$srcdir/grammad.service" "$pkgdir/usr/lib/systemd/user/grammad.service"
+	install -Dm644 "$srcdir/80-tacit-gramma.preset" "$pkgdir/usr/lib/systemd/user-preset/80-tacit-gramma.preset"
+	install -Dm644 "$srcdir/gramma.desktop" "$pkgdir/usr/share/applications/gramma.desktop"
+}

@@ -1,12 +1,12 @@
 # Tacit: Thyris, the web browser (~/dev/browser, repo tacit-opsis), on Tacit's own web engine (tacit-cef). Built against
 # tacit-cef-sdk; the binaries find the engine in /usr/lib/tacit/cef (their run path), and it finds them beside itself.
 pkgname=tacit-thyris
-pkgver=0.1.4
-pkgrel=27
+pkgver=0.2.0
+pkgrel=1
 _cef=154.0.34
 pkgdesc="Tacit: Thyris, the web browser"
 arch=('aarch64' 'x86_64')
-url="https://github.com/ciscobugger/tacit-opsis"
+url="https://github.com/tacit-os/tacit-opsis"
 license=('GPL-3.0-or-later')
 # qt6-webengine for Qt PDF (the PDF viewer) and qwebengine_convert_dict (spell check's dictionaries); no Qt WebEngine
 # page is made
@@ -17,7 +17,7 @@ optdepends=('hunspell-en_gb: spell check in British English'
             'hunspell-en_us: spell check in American English')
 # nodejs: the ad-block lists' scriptlets are converted at build time (build())
 makedepends=("tacit-cef-sdk=$_cef" 'cmake' 'ninja' 'git' 'rust' 'qt6-shadertools' 'patchelf' 'nodejs')
-source=("git+https://github.com/ciscobugger/tacit-opsis.git#commit=eefe13d7dd28343fcbf5746bbceb48963f4c82a0"
+source=("git+https://github.com/tacit-os/tacit-opsis.git#commit=bc27c449d2bde337f9c11c01ea582435927c6230"
         'thyris' 'thyris.desktop')
 sha256sums=('SKIP' 'SKIP' 'SKIP')
 options=('!debug')

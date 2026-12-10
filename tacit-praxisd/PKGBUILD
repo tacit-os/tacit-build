@@ -1,0 +1,42 @@
+# Tacit: praxisd (action search, lens bus, vault broker, doctor helper, calendar daemon, and mail bridge).
+# The user systemd unit files live in tacit-shell (session/systemd/user/); this package installs the compiled
+# binaries into /usr/lib/tacit/bin/, the Polkit doctor policy, and enables the default user services via preset.
+pkgname=tacit-praxisd
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Tacit: Praxis action engine, calendar daemon, and system bridges"
+arch=('aarch64' 'x86_64')
+url="https://github.com/tacit-os/tacit-praxisd"
+license=('GPL-3.0-or-later')
+depends=('gcc-libs' 'glibc' 'systemd' 'polkit')
+makedepends=('cargo' 'git')
+install=tacit-praxisd.install
+source=("praxisd::git+https://github.com/tacit-os/tacit-praxisd.git#commit=3137b423de749bc6045c62705f77ea6cc76e02be"
+        "80-tacit-praxisd.preset")
+sha256sums=('SKIP' 'SKIP')
+options=('!lto' '!debug')
+
+prepare() {
+	cd praxisd
+	export RUSTUP_TOOLCHAIN=stable
+	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+	cd praxisd
+	export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+	export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$srcdir=/src"
+	cargo build --frozen --release --bins
+}
+
+package() {
+	cd praxisd
+	install -Dm755 \
+		target/release/praxisd \
+		target/release/tacit-doctor-helper \
+		target/release/gramma-praxis-bridge \
+		target/release/calendard \
+		-t "$pkgdir/usr/lib/tacit/bin/"
+	install -Dm644 contrib/co.tacitos.doctor.policy -t "$pkgdir/usr/share/polkit-1/actions/"
+	install -Dm644 "$srcdir/80-tacit-praxisd.preset" "$pkgdir/usr/lib/systemd/user-preset/80-tacit-praxisd.preset"
+}

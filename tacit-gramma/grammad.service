@@ -1,0 +1,17 @@
+[Unit]
+Description=Gràmma local mail cache and sync daemon (grammad)
+Before=gramma-praxis-bridge.service
+PartOf=tacit-session.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'for b in "${TACIT_BIN:-/usr/lib/tacit/bin}/grammad" "$HOME/.local/bin/grammad"; do [ -x "$b" ] && exec "$b"; done; exit 127'
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=tacit-session.target

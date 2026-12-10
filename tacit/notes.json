@@ -1,6 +1,29 @@
 {
   "releases": [
     {
+      "version": "1.3",
+      "date": "2026-12-10",
+      "changes": [
+        "Praxis now includes the Assistant alongside Projects. Each task runs in its own walled space, shows what it is doing and what it changed, lets you put file edits back, holds messages in an outbox, and never pays, deletes or sends to someone new without your yes. Stop everything halts running tasks at once.",
+        "Window controls now sit in the top-left corner of every window: close, hide and fill the screen, plus the small screen map on right-click or hold. Third-party apps share the same quiet rim matched to their own colour.",
+        "Software updates have their own page under Settings › Software updates, splitting apps from the system, marking apps from outside Tacit, and installing tonight while idle and charging by default.",
+        "Each update saves a restore point first so you can go back if anything feels wrong, and you can switch between the stable and beta release channels in Settings › Software updates.",
+        "The desktop surfaces, Settings, Activity, Notifications and Apps share one dark design with clearer contrast on every wallpaper. Activity now shows real per-process processor, memory and graphics use and drags between floating and tiled.",
+        "Apps now finds more everyday software from Tacit's bundles, pinned maker packages, web apps in Thyris and optional Flathub, and lists everything you have installed on its own page.",
+        "Setup now offers optional disk encryption when installing Tacit on its own or beside Windows, and Welcome can move files, bookmarks and saved passwords in from a Windows or Mac backup.",
+        "Offline Help is built into Tacit, so common questions and recovery steps are there even without an internet connection.",
+        "Typing on an empty desktop starts searching right away, clicking a hovered dock preview brings that window forward, and Thyris scrolls smoothly again with bookmarks bar and extension buttons."
+      ],
+      "verified": {
+        "Window controls now sit in the top-left corner of every window: close, hide and fill the screen, plus the small screen map on right-click or hold. Third-party apps share the same quiet rim matched to their own colour.": "vm-hand: live x86_64 KVM guest running Hyprland 0.57.2-1 with tacit-frame v0.18 hot-loaded; top-left close/hide/fill controls, third-party chameleon rim, and foot terminal top padding verified in v18_01..v18_08 screenshots",
+        "Software updates have their own page under Settings › Software updates, splitting apps from the system, marking apps from outside Tacit, and installing tonight while idle and charging by default.": "vm-hand: live x86_64 KVM guest running release-1.3 shell; managed tacit-updater-info status --sync returned channel=stable, Settings › Software updates verified in v18_03_settings_updates.png",
+        "The desktop surfaces, Settings, Activity, Notifications and Apps share one dark design with clearer contrast on every wallpaper. Activity now shows real per-process processor, memory and graphics use and drags between floating and tiled.": "vm-hand: live x86_64 KVM guest captures verified across Settings Windows/Updates/About, Activity per-process telemetry, Notifications panel, and Store (v18_01..v18_06)",
+        "Apps now finds more everyday software from Tacit's bundles, pinned maker packages, web apps in Thyris and optional Flathub, and lists everything you have installed on its own page.": "vm-hand: live x86_64 KVM guest stored.py home/search and Store Discover/Installed verified in v18_01_store_discover.png and v18_02_store_installed.png",
+        "Offline Help is built into Tacit, so common questions and recovery steps are there even without an internet connection.": "vm-hand: live x86_64 KVM guest Help window rendered cleanly with 0 QML errors (09-help.png)",
+        "Typing on an empty desktop starts searching right away, clicking a hovered dock preview brings that window forward, and Thyris scrolls smoothly again with bookmarks bar and extension buttons.": "vm-hand: live x86_64 KVM guest vm-smoke-guest thyris-sound/apps-qml/shell-errors passed plus Book4 Edge live smooth-scroll and empty-workspace dock tests"
+      }
+    },
+    {
       "version": "1.2.20",
       "date": "2026-11-23",
       "changes": [

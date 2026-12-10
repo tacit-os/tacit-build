@@ -2,17 +2,19 @@
 # Setup - with their launchers, the session's services and the apps' menu entries. The Tacit session sets TACIT_SHELL
 # and TACIT_BIN to these places and puts /usr/lib/tacit/bin first on PATH.
 pkgname=tacit-shell
-pkgver=0.2.1
-pkgrel=86
+pkgver=0.3.0
+pkgrel=1
+_cef=154.0.34
 pkgdesc="Tacit: the shell and its apps"
 arch=('aarch64' 'x86_64')
-url="https://github.com/ciscobugger/tacit-shell"
+url="https://github.com/tacit-os/tacit-shell"
 license=('GPL-3.0-or-later')
 # The colour helpers' environment (below) holds modules for one Python (lib/python3.14, and its .pyc files): pin that
 # minor version, so Python only moves when this package is rebuilt with it (tools/arch-day checks the day)
 _pyminor=$(python -c 'import sys; print(sys.version_info[1])' 2>/dev/null)
 depends=('quickshell' 'qt6-declarative' 'qt6-5compat' 'qt6-positioning' 'syntax-highlighting' 'kirigami'
-         'hyprland' 'hyprlock' 'jq' 'libnotify' 'wl-clipboard' 'grim' 'matugen' 'brightnessctl'
+         'hyprland' 'hyprlock' 'jq' 'libnotify' 'wl-clipboard' 'grim' 'matugen' 'brightnessctl' 'libglvnd'
+         "tacit-cef=$_cef"
          "python>=3.${_pyminor:-0}" "python<3.$((${_pyminor:-0} + 1))"
          'networkmanager' 'bluez-utils' 'wireplumber' 'cliphist' 'foot' 'xdg-utils' 'glib2' 'git' 'curl'
          # live wallpapers (scripts/colors/switchwall.sh); mpvpaper is carried in this repo, Arch has it only in the AUR
@@ -33,9 +35,9 @@ depends=('quickshell' 'qt6-declarative' 'qt6-5compat' 'qt6-positioning' 'syntax-
 depends+=('bc' 'playerctl' 'slurp' 'tesseract-data-eng' 'tesseract' 'wtype' 'libqalculate' 'swappy' 'wf-recorder' 'hyprpicker' 'github-cli' 'ddcutil' 'hyprsunset>=0.4.0' 'cava' 'udisks2')
 optdepends=('ydotool: Praxis typing into other windows (with ydotoold running and access to /dev/uinput)'
             'easyeffects: the equaliser')
-makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools' 'python-numpy' 'python-pillow' 'wayland-protocols')
-# the commit the shell's private repo had when this recipe was written; a release names a tag instead
-source=("tacit-shell::git+https://github.com/ciscobugger/tacit-shell.git#commit=e00fb6bb5f5343df903cc36d1b87d97188fa4561")
+makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools' 'python-numpy' 'python-pillow' 'wayland-protocols' 'libglvnd' 'patchelf' "tacit-cef-sdk=$_cef")
+# the commit the shell's repo had when this recipe was written; a release names a tag instead
+source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=d4a1040affd0005d4e62cd1ca124958639cc68cc")
 sha256sums=('SKIP')
 install=tacit-shell.install
 options=('!debug')
@@ -47,27 +49,56 @@ build() {
 	# the Viewer's and the shelf's Copy: a picture onto the clipboard as the picture and its file at once (ext-data-control,
 	# whose XML is wayland-protocols'). Without it viewer-copy tried to build it on every Copy and sent the picture alone
 	sh scripts/viewer/build-clip.sh
-	# the shell's own QML modules: the notch's sand (Tacit.Sand) and Graphis's edits (Tacit.Edit)
+	# direct AF_UNIX IPC helper used by app launchers
+	install -d build-ipc
+	gcc -O3 -Wall -Wextra -Werror -o build-ipc/tacit-ipc native/ipc/tacit-ipc.c
+	# the shell's own QML modules: the notch's sand (Tacit.Sand), Graphis's edits (Tacit.Edit), and out-of-process web (Tacit.Web)
 	python3 native/sand/gen_shaders.py build-sand/shaders
 	cmake -S native/sand -B build-sand -G Ninja -DCMAKE_BUILD_TYPE=Release
 	cmake --build build-sand
 	cmake -S native/edit -B build-edit -G Ninja -DCMAKE_BUILD_TYPE=Release
 	cmake --build build-edit
+	# Tacit.Web plugin (zero CEF/QtWebEngine linkage) + shared out-of-process tacit-cef-host broker
+	rm -rf "$srcdir/cef"
+	cp -a /usr/share/tacit/cef-sdk "$srcdir/cef"
+	install -d "$srcdir/cef/Release"
+	ln -sf /usr/lib/tacit/cef/libcef.so /usr/lib/tacit/cef/icudtl.dat "$srcdir/cef/Release/"
+	local cefarch=$CARCH; [ "$CARCH" = aarch64 ] && cefarch=arm64
+	(unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+	 cmake -S "$srcdir/cef" -B "$srcdir/cef/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPROJECT_ARCH=$cefarch
+	 cmake --build "$srcdir/cef/build" --target libcef_dll_wrapper)
+	cmake -S native/web -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCEF_ROOT="$srcdir/cef"
+	cmake --build build-web
+	if ldd build-web/qml/Tacit/Web/libtacitweb.so | grep -qiE 'Qt6WebEngine|libcef\.so'; then
+		echo "ERROR: libtacitweb.so violated process-isolation linkage rules" >&2
+		return 1
+	fi
+	ctest --test-dir build-web --output-on-failure
 }
 
 package() {
 	cd tacit-shell
-	local shell="$pkgdir/usr/share/tacit/shell" bin="$pkgdir/usr/lib/tacit/bin"
-	install -d "$shell" "$bin"
+	local shell="$pkgdir/usr/share/tacit/shell" bin="$pkgdir/usr/lib/tacit/bin" libexec="$pkgdir/usr/lib/tacit/libexec"
+	install -d "$shell" "$bin" "$libexec"
 	# the shell's tree as committed, less what the packages put elsewhere and what only development uses
-	git archive --format=tar HEAD -- . ':!bin' ':!session' ':!native' ':!translations/tools' ':!modules/code/engine.test.js' ':!.qmlformat.ini' \
+	git archive --format=tar HEAD -- . ':!bin' ':!session' ':!native' ':!tests' ':!mocks' ':!docs/1.3/mocks' ':!tools/factory' \
+		':!translations/tools' ':!modules/code/engine.test.js' ':!.qmlformat.ini' \
 		| tar -x -C "$shell"
 	# the folder is read-only: Python's bytecode is made here, not on first run
 	python -m compileall -q -d /usr/share/tacit/shell "$shell" >/dev/null
-	for f in bin/*; do [ "${f##*/}" = README.md ] || install -m755 "$f" "$bin/"; done
+	for f in bin/*; do [ -f "$f" ] && [ "${f##*/}" != README.md ] && install -m755 "$f" "$bin/"; done
+	install -m755 build-ipc/tacit-ipc "$bin/"
 	install -m755 scripts/activity/activity-open scripts/activity/hyprland-dialog scripts/viewer/viewer-open scripts/viewer/viewer-clip \
 		session/btagent/quiet-btagent session/filemanager1/quiet-filemanager1 "$bin/"
+	install -m755 build-web/tacit-cef-host build-web/tacit-cef-page "$libexec/"
+	patchelf --set-rpath /usr/lib/tacit/cef "$libexec/tacit-cef-host" "$libexec/tacit-cef-page"
+	# Format-1 App Action Lists read by praxisd
+	install -Dm644 -t "$pkgdir/usr/share/tacit/actions" session/actions/*.json
 	install -Dm644 -t "$pkgdir/usr/lib/systemd/user" session/systemd/user/*.service session/systemd/user/*.target
+	for d in session/systemd/user/*.service.d; do
+		[ -d "$d" ] || continue
+		install -Dm644 -t "$pkgdir/usr/lib/systemd/user/$(basename "$d")" "$d"/*.conf
+	done
 	install -Dm644 session/systemd/user/service.d/50-oomd-avoid.conf "$pkgdir/usr/lib/systemd/user/service.d/50-tacit-oomd-avoid.conf"
 	# Tacit's own D-Bus services: first in the user manager's XDG_DATA_DIRS (tacit-session's environment.d)
 	install -Dm644 -t "$pkgdir/usr/share/tacit/dbus-1/services" session/dbus/*.service
@@ -76,7 +107,7 @@ package() {
 	# they are all in instead of at the first one (session/pacman/tacit-shell-update, services/ShellUpdate.qml)
 	install -Dm644 -t "$pkgdir/usr/share/libalpm/hooks" session/pacman/*.hook
 	install -Dm755 session/pacman/tacit-shell-update "$pkgdir/usr/share/libalpm/scripts/tacit-shell-update"
-	for m in Sand Edit; do
+	for m in Sand Edit Web; do
 		install -Dm644 -t "$pkgdir/usr/lib/qt6/qml/Tacit/$m" build-${m,,}/qml/Tacit/$m/qmldir build-${m,,}/qml/Tacit/$m/tacit${m,,}.qmltypes
 		install -Dm755 -t "$pkgdir/usr/lib/qt6/qml/Tacit/$m" build-${m,,}/qml/Tacit/$m/libtacit${m,,}.so
 	done
@@ -98,6 +129,6 @@ package() {
 	"$venv/bin/pip" install -q --no-cache-dir --disable-pip-version-check \
 		'materialyoucolor==2.0.10' pillow numpy opencv-contrib-python-headless loguru click tqdm 'kde-material-you-colors==1.10.1'
 	grep -rlI --null "$pkgdir" "$venv" | xargs -0 -r sed -i "s|$pkgdir||g"
-	printf 'enable focus-priority.service\nenable quiet-btagent.service\nenable quiet-filemanager1.service\n' \
+	printf 'enable focus-priority.service\nenable quiet-btagent.service\nenable quiet-filemanager1.service\nenable tacit-appmenu-registrar.service\nenable tacit-cef-host.service\n' \
 		| install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user-preset/80-tacit-shell.preset"
 }
