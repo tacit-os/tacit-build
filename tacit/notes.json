@@ -9,6 +9,7 @@
         "Software updates have their own page under Settings › Software updates, splitting apps from the system, marking apps from outside Tacit, and installing tonight while idle and charging by default.",
         "Each update saves a restore point first so you can go back if anything feels wrong, and you can switch between the stable and beta release channels in Settings › Software updates.",
         "The desktop surfaces, Settings, Activity, Notifications and Apps share one dark design with clearer contrast on every wallpaper. Activity now shows real per-process processor, memory and graphics use and drags between floating and tiled.",
+        "Twenty new 4K wallpapers are added to your Wallpapers folder, each framed to keep its subject in place on 16:9, 16:10, 3:2, ultrawide and portrait screens.",
         "Apps now finds more everyday software from Tacit's bundles, pinned maker packages, web apps in Thyris and optional Flathub, and lists everything you have installed on its own page.",
         "Setup now offers optional disk encryption when installing Tacit on its own or beside Windows, and Welcome can move files, bookmarks and saved passwords in from a Windows or Mac backup.",
         "Offline Help is built into Tacit, so common questions and recovery steps are there even without an internet connection.",
