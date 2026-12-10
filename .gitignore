@@ -13,6 +13,8 @@ tacit-foot/foot/
 tacit-foot/tllist/
 libcamera/libcamera/
 tacit-qt6-declarative/qtdeclarative/
+tacit-gramma/tacit/
+tacit-praxisd/praxisd/
 */*.tar.gz
 */*.tar.zst
 */.cargo/
