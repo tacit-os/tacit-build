@@ -15,7 +15,7 @@ depends=('libdrm' 'glib2' 'cairo' 'pango' 'libglvnd' 'wayland' 'python' 'python-
 makedepends=('git' 'hyprland' 'pixman' 'pkgconf' 'libinput' 'libxkbcommon' 'wayland' 'cairo' 'pango' 'libglvnd')
 conflicts=('plymouth')
 install=tacit-boot.install
-source=("git+https://github.com/tacit-os/tacit-boot.git#commit=30af8d77986fb22ea4a83de1a4f69da923a91065")
+source=("git+https://github.com/tacit-os/tacit-boot.git#commit=c2b4723f320e4c8856ba6701700c01e8aebe71a8")
 sha256sums=('SKIP')
 options=('!debug')
 
