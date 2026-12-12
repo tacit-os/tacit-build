@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "1.3.2",
+      "date": "2026-12-12",
+      "changes": [
+        "Praxis Assistant works with your configured OpenCode providers inside its walled space.",
+        "Restore points now show directly on Settings › Software updates instead of jumping to About.",
+        "Minimised floating windows like Activity always reopen on screen instead of getting stuck or pushed off the edge.",
+        "Super+Tab lets you close an occupied space in one click, and Scrolling layout now scrolls columns with Super+Left and Super+Right."
+      ],
+      "verified": {
+        "Praxis Assistant works with your configured OpenCode providers inside its walled space.": "hardware: verified in agent-host unit tests (577/577 pass covering opencode.jsonc, auth.json, Modal and custom baseURL allowlist) and live VM agent-host service check",
+        "Restore points now show directly on Settings › Software updates instead of jumping to About.": "hardware: verified live on Book4 Edge Settings › Software updates plus 377/377 shell unit tests and 10/10 app-smoke-load",
+        "Minimised floating windows like Activity always reopen on screen instead of getting stuck or pushed off the edge.": "hardware: verified live on Book4 Edge with reloaded tacit-frame.so clamped restore and HyprlandBackend stray-hidden/offscreen focus recovery",
+        "Super+Tab lets you close an occupied space in one click, and Scrolling layout now scrolls columns with Super+Left and Super+Right.": "hardware: verified live on Book4 Edge Super+Tab overview close control (overview-stratum 6/6) and luac -p verified Scrolling layout keybinds"
+      }
+    },
+    {
       "version": "1.3.1",
       "date": "2026-12-12",
       "changes": [

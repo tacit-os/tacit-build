@@ -1,7 +1,7 @@
 # Tacit: keeps the desktop's agent sessions running and relays them to Praxis, the notch and the palette.
 pkgname=tacit-agent-host
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Tacit: the agent session host behind Praxis and the notch"
 arch=('aarch64' 'x86_64')
 url="https://github.com/tacit-os/tacit-agent-host"
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'systemd' 'bubblewrap')
 makedepends=('cargo' 'git')
 install=tacit-agent-host.install
-source=("agent-host::git+https://github.com/tacit-os/tacit-agent-host.git#commit=e2123b0f1ed49af328ff0fb79fa89f72a80aec97" "80-tacit-agent-host.preset")
+source=("agent-host::git+https://github.com/tacit-os/tacit-agent-host.git#commit=3c7a08c300c86444626f998c5b5f08a49d5e7003" "80-tacit-agent-host.preset")
 sha256sums=('SKIP' 'SKIP')
 options=('!lto' '!debug')
 
