@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "1.3.1",
+      "date": "2026-12-12",
+      "changes": [
+        "Tacit returns to its borderless glass that takes its colours from your wallpaper again across the desktop, Settings, Activity, Notifications, control panel, notch, dock, Viewer and Graphis, without card outlines, heavy window frames or dark shadows.",
+        "The small line at the top of every window (Headband) is back as the default, with clear room above window toolbars. You can switch live between Headband, Buttons and Off in Settings › Windows.",
+        "The notch, dock, control panel and notifications have smoother edges and corners in both frosted and solid modes.",
+        "The dock stays centred when unpinned apps are open, no longer flickers or closes while hovering over it, and no longer blocks the notch, control panel, notifications or screen corners on an empty desktop.",
+        "Long song and video titles in the notch no longer clip while media is playing.",
+        "Thyris returns to its clean 1.2 look with live wallpaper colours, a compact sidebar and tighter margins that follow Headband and Buttons.",
+        "The lock screen password field sits back inside the notch."
+      ],
+      "verified": {
+        "Tacit returns to its borderless glass that takes its colours from your wallpaper again across the desktop, Settings, Activity, Notifications, control panel, notch, dock, Viewer and Graphis, without card outlines, heavy window frames or dark shadows.": "hardware: verified live on Book4 Edge across dark/light/ember/sky wallpapers (Settings, Activity, Notifications, Control panel, Notch, Dock, Viewer, Graphis) and 377/377 shell unit tests",
+        "The small line at the top of every window (Headband) is back as the default, with clear room above window toolbars. You can switch live between Headband, Buttons and Off in Settings › Windows.": "hardware: verified live on Book4 Edge with tacit-frame Headband default, live Headband/Buttons/Off switching in Settings › Windows, and clean toolbar clearance in Viewer and Settings",
+        "The notch, dock, control panel and notifications have smoother edges and corners in both frosted and solid modes.": "hardware: verified live on Book4 Edge via 6x cropped Wayland captures in both Frosted and Solid modes (docked_rect.frag analytical AA and Solid blur suppression)",
+        "The dock stays centred when unpinned apps are open, no longer flickers or closes while hovering over it, and no longer blocks the notch, control panel, notifications or screen corners on an empty desktop.": "hardware: verified live on Book4 Edge via virtual pointer sweeps (9/9 hit tests across notch, notifications, control panel, corners and dock; 0 unwanted closes over 4.8 s hover with live window updates; 0.25 px horizontal centering on WS 2)",
+        "Long song and video titles in the notch no longer clip while media is playing.": "hardware: verified live on Book4 Edge with widened track wing and dynamic media sheet height plus notch-d2, notch-lines-fit and notch-host-lost tests",
+        "Thyris returns to its clean 1.2 look with live wallpaper colours, a compact sidebar and tighter margins that follow Headband and Buttons.": "hardware: verified live on Book4 Edge with rebuilt Thyris CEF binary, 475/475 QML tests (0 warnings) and 2/2 ctest",
+        "The lock screen password field sits back inside the notch.": "hardware: verified live on Book4 Edge lock surface notch pill layout and 377/377 shell unit tests"
+      }
+    },
+    {
       "version": "1.3",
       "date": "2026-12-10",
       "changes": [
