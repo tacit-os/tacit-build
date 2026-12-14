@@ -1,18 +1,25 @@
 #!/bin/bash
-# tools/release-check <version>                 the gates a Tacit release passes before tools/publish (RELEASE.md)
+# tools/release-check <version>                  the gates a Tacit release passes before tools/publish (RELEASE.md)
 # tools/release-check <version> --vm-passed "…"  records that the VM round for <version> passed, with what was checked
+# tools/release-check <version> --e2e-passed "…" records that run_verify.py (apps/praxis/pinax/settings) passed for <version>
 # tools/release-check <version> --iso            after tools/iso: the install image holds <version>
 #
 # Each gate prints ok or FAIL, and the command fails if any did; tools/publish will not run until it passes. It changes
-# nothing but the VM record.
+# nothing but the VM/E2E records.
 set -u
 here=$(dirname "$(dirname "$(readlink -f "$0")")"); cd "$here"
-version=${1:-}; [ -n "$version" ] || { echo "usage: tools/release-check <version> [--vm-passed \"what was checked\"]" >&2; exit 2; }
+version=${1:-}; [ -n "$version" ] || { echo "usage: tools/release-check <version> [--vm-passed \"...\" | --e2e-passed \"...\"]" >&2; exit 2; }
 out=out/x86_64
 record=$out/vm-passed-$version
+e2e_record=$out/e2e-passed-$version
 if [ "${2:-}" = --vm-passed ]; then
 	[ -n "${3:-}" ] || { echo "release-check: say what the VM round checked" >&2; exit 2; }
 	printf '%s\n%s\narch day %s\n' "$(date -Is)" "$3" "$(tools/arch-day)" > "$record" && echo "recorded: $record"
+	exit 0
+fi
+if [ "${2:-}" = --e2e-passed ]; then
+	[ -n "${3:-}" ] || { echo "release-check: say which E2E suites passed (run_verify.py)" >&2; exit 2; }
+	printf '%s\n%s\n' "$(date -Is)" "$3" > "$e2e_record" && echo "recorded: $e2e_record"
 	exit 0
 fi
 if [ "${2:-}" = --iso ]; then
@@ -165,6 +172,11 @@ for dep in $(cd tacit && bash -c 'source PKGBUILD; printf "%s\n" "${depends[@]}"
 		'>=') [ "$r" -ge 0 ] ;; '>') [ "$r" -gt 0 ] ;; '=') [ "$r" = 0 ] ;; '<=') [ "$r" -le 0 ] ;; '<') [ "$r" -lt 0 ] ;; *) false ;;
 	esac && ok "tacit needs $dep: $n $v" || bad "tacit needs $dep, and the $n recipe is $v"
 done
+
+echo "== the E2E runtime suite (tools/factory/verify/run_verify.py)"
+if [ ! -f "$e2e_record" ]; then bad "no E2E run recorded for $version (run_verify.py --target apps/praxis/pinax/settings, then tools/release-check $version --e2e-passed \"…\")"
+elif [ "$(stat -c %Y "$e2e_record")" -lt "$newest" ]; then bad "the E2E run for $version came before the newest package: run it again"
+else ok "E2E runtime suite: $(sed -n 2p "$e2e_record")"; fi
 
 echo "== the VM round"
 if [ ! -f "$record" ]; then bad "no VM round recorded for $version (tools/release-check $version --vm-passed \"…\")"
