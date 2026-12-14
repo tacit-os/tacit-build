@@ -2,7 +2,7 @@
 # tacit-cef-sdk; the binaries find the engine in /usr/lib/tacit/cef (their run path), and it finds them beside itself.
 pkgname=tacit-thyris
 pkgver=0.2.0
-pkgrel=2
+pkgrel=3
 _cef=154.0.34
 pkgdesc="Tacit: Thyris, the web browser"
 arch=('aarch64' 'x86_64')
@@ -17,7 +17,7 @@ optdepends=('hunspell-en_gb: spell check in British English'
             'hunspell-en_us: spell check in American English')
 # nodejs: the ad-block lists' scriptlets are converted at build time (build())
 makedepends=("tacit-cef-sdk=$_cef" 'cmake' 'ninja' 'git' 'rust' 'qt6-shadertools' 'patchelf' 'nodejs')
-source=("git+https://github.com/tacit-os/tacit-opsis.git#commit=f18b5be9a211008bc1c536e39b5fae0cb20d9a95"
+source=("git+https://github.com/tacit-os/tacit-opsis.git#commit=4f574be3aa1b0566cafe3f4b47db1ed9569f1917"
         'thyris' 'thyris.desktop')
 sha256sums=('SKIP' 'SKIP' 'SKIP')
 options=('!debug')

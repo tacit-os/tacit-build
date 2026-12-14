@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "version": "1.3.3",
+      "date": "2026-12-14",
+      "changes": [
+        "Thyris plays video and scrolls smoothly on Intel, AMD and high-refresh laptops instead of stuttering.",
+        "Copying text and clicking Copy buttons in Thyris now works reliably across web apps with custom copy handlers.",
+        "Screen brightness now controls the active display backlight on hybrid Intel and NVIDIA laptops.",
+        "Files can now unlock and open BitLocker and encrypted drives with your password or recovery key, and locks them again when unmounted.",
+        "Control panel sliders now match Settings with a clean knobless bar."
+      ],
+      "verified": {
+        "Thyris plays video and scrolls smoothly on Intel, AMD and high-refresh laptops instead of stuttering.": "hardware: verified Thyris CEF build with ARM-only GL vendor spoof, multi-plane DMA-BUF import, and 144 Hz OSR cap plus 475/475 QML tests and 2/2 ctest",
+        "Copying text and clicking Copy buttons in Thyris now works reliably across web apps with custom copy handlers.": "hardware: verified bubble/macrotask custom copy relay, async clipboard write grace window, and 5/5 Blink event-order clipboard harness checks",
+        "Screen brightness now controls the active display backlight on hybrid Intel and NVIDIA laptops.": "hardware: verified deterministic backlight device selection across hybrid MUX, dGPU-only, and ARM profiles (6/6 backlight-device-select + 13/13 brightness-cant-dim + live Book4 read)",
+        "Files can now unlock and open BitLocker and encrypted drives with your password or recovery key, and locks them again when unmounted.": "hardware: verified Pinax encrypted drive listing, stdin-only UDisks2 unlock helper, lock-on-unmount, and 379/379 shell unit tests (7/7 devices-bitlocker + 10/10 app-smoke-load)",
+        "Control panel sliders now match Settings with a clean knobless bar.": "hardware: verified knobless TSlider.qml via full shell gate (0 anti-slop violations, 379/379 unit tests, 10/10 app-smoke-load)"
+      }
+    },
+    {
       "version": "1.3.2",
       "date": "2026-12-12",
       "changes": [
