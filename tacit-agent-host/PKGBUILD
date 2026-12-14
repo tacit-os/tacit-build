@@ -1,7 +1,7 @@
 # Tacit: keeps the desktop's agent sessions running and relays them to Praxis, the notch and the palette.
 pkgname=tacit-agent-host
 pkgver=0.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Tacit: the agent session host behind Praxis and the notch"
 arch=('aarch64' 'x86_64')
 url="https://github.com/tacit-os/tacit-agent-host"
@@ -22,6 +22,7 @@ prepare() {
 build() {
 	cd agent-host
 	export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_STRIP=symbols
 	# crash messages name the files they come from: name them the same on every build machine
 	export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$srcdir=/src"
 	cargo build --frozen --release

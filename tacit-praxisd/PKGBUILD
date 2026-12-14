@@ -3,7 +3,7 @@
 # binaries into /usr/lib/tacit/bin/, the Polkit doctor policy, and enables the default user services via preset.
 pkgname=tacit-praxisd
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Tacit: Praxis action engine, calendar daemon, and system bridges"
 arch=('aarch64' 'x86_64')
 url="https://github.com/tacit-os/tacit-praxisd"
@@ -25,6 +25,7 @@ prepare() {
 build() {
 	cd praxisd
 	export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_STRIP=symbols
 	export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$srcdir=/src"
 	cargo build --frozen --release --bins
 }

@@ -3,7 +3,7 @@
 pkgname=tacit-foot
 _footver=1.28.0
 pkgver=1.28.0.1
-pkgrel=6
+pkgrel=7
 pkgdesc="Tacit: the foot terminal with Tacit's text"
 arch=('aarch64' 'x86_64')
 url="https://github.com/ciscobugger/tacit-foot"
@@ -38,7 +38,7 @@ prepare() {
 
 build() {
 	export PKG_CONFIG_PATH="$srcdir/pc${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-	arch-meson foot build -Dterminfo=disabled -Dime=true -Dgrapheme-clustering=enabled
+	arch-meson foot build -Doptimization=3 -Dterminfo=disabled -Dime=true -Dgrapheme-clustering=enabled
 	meson compile -C build
 }
 

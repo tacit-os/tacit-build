@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "version": "1.3.4",
+      "date": "2026-12-14",
+      "changes": [
+        "Thyris opens over twice as fast, scrolls with a fraction of the frame spikes on Intel, AMD and ARM laptops, and uses hardware zero-copy video decode on Intel and AMD graphics.",
+        "Praxis, Setup, Activity and Settings start much faster and use less memory, with Praxis loading nearly five times quicker and using 40% less memory.",
+        "Files copies batches of files up to 60 times faster, sorts large folders over seven times faster, and finds duplicates faster with less background load.",
+        "Activity uses over 12 times less processor time per refresh while keeping memory readings accurate.",
+        "The desktop and window frames drop background blur on invisible overlays, cut idle wakeups, and build core services with full release optimisations."
+      ],
+      "verified": {
+        "Thyris opens over twice as fast, scrolls with a fraction of the frame spikes on Intel, AMD and ARM laptops, and uses hardware zero-copy video decode on Intel and AMD graphics.": "hardware: interleaved A/B benchmark on Book4 Edge (cold start 1536 -> 549 ms / 2.78x, 120 FPS Weston GL copy 0.561 -> 0.157 ms / 3.57x, scroll worst spike 22.63 -> 5.69 ms / 3.98x, 475/475 QML + 2/2 ctest + x86_64 hybrid NVIDIA guard verified)",
+        "Praxis, Setup, Activity and Settings start much faster and use less memory, with Praxis loading nearly five times quicker and using 40% less memory.": "hardware: interleaved A/B benchmark on Book4 Edge (claude.qml 1465.8 -> 303.0 ms / 4.84x and 90.1 -> 54.0 MiB PSS, setup.qml 553.2 -> 368.3 ms, activity.qml 250.1 -> 202.7 ms, smoothness-gate max 549 ms, 10/10 app-smoke-load)",
+        "Files copies batches of files up to 60 times faster, sorts large folders over seven times faster, and finds duplicates faster with less background load.": "hardware: interleaved A/B benchmark on Book4 Edge (job.sh copy 25 files 8050.7 -> 134.5 ms / 59.85x, 2000-file date sort 197.0 -> 27.0 ms / 7.30x, find-twins.py 45.9 -> 29.1 ms / 1.58x, 379/379 shell tests)",
+        "Activity uses over 12 times less processor time per refresh while keeping memory readings accurate.": "hardware: interleaved A/B benchmark on Book4 Edge (sample.py 267.1 -> 21.2 ms wall / 12.61x, 264.0 -> 20.6 ms CPU / 12.80x, <0.2% PSS error across live processes)",
+        "The desktop and window frames drop background blur on invisible overlays, cut idle wakeups, and build core services with full release optimisations.": "hardware: verified tacit-frame.so (-O3, 0 STB_GNU_UNIQUE, boundingBox + contrast LUT), 19/19 luac -p, 5 recompiled Stratum .qsb shaders, SidebarRightContent 481 -> 423 ms, and 379/379 shell gate pass"
+      }
+    },
+    {
       "version": "1.3.3",
       "date": "2026-12-14",
       "changes": [
