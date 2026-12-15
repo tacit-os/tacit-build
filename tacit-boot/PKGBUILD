@@ -1,7 +1,7 @@
 # Tacit: the boot splash - one picture from the first frame to the lock screen - and the window frame plugin.
 pkgname=tacit-boot
 pkgver=0.3.1
-pkgrel=5
+pkgrel=6
 pkgdesc="Tacit: boot and shutdown splash and window frame"
 arch=('aarch64' 'x86_64')
 url="https://github.com/tacit-os/tacit-boot"
@@ -15,7 +15,7 @@ depends=('libdrm' 'glib2' 'cairo' 'pango' 'libglvnd' 'wayland' 'python' 'python-
 makedepends=('git' 'hyprland' 'pixman' 'pkgconf' 'libinput' 'libxkbcommon' 'wayland' 'cairo' 'pango' 'libglvnd')
 conflicts=('plymouth')
 install=tacit-boot.install
-source=("git+https://github.com/tacit-os/tacit-boot.git#commit=d0de2a177f469ab46c4b85f8b224697d90315483")
+source=("git+https://github.com/tacit-os/tacit-boot.git#commit=d1e9a1f0629972837a88d2dca263c985c66bde9d")
 sha256sums=('SKIP')
 options=('!debug')
 

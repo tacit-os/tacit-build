@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "version": "1.3.5",
+      "date": "2026-12-15",
+      "changes": [
+        "Thyris now keeps hardware video decode and zero-copy enabled on hybrid Intel and NVIDIA laptops when Intel or AMD drives the display, and falls back smoothly to software painting on virtual machines and software renderers instead of stalling.",
+        "Restarting a virtual machine at a different window size no longer bounces back to the sign-in screen.",
+        "Files now unlocks BitLocker and encrypted drives reliably with either a password or 48-digit recovery key, in a cleaner borderless unlock sheet with plain error messages.",
+        "Control panel lets you confirm Restart and Shut down with a second click right in the footer, and brings back the Pomodoro tab name, circular progress ring, and duration controls.",
+        "Right-click menus in VS Code and Electron apps are back to a clean, compact size, and password dots and button labels in the keyring prompt are properly centred."
+      ],
+      "verified": {
+        "Thyris now keeps hardware video decode and zero-copy enabled on hybrid Intel and NVIDIA laptops when Intel or AMD drives the display, and falls back smoothly to software painting on virtual machines and software renderers instead of stalling.": "hardware: verified 2560x1600 1080p60 on Weston (software GL 13-14 -> 25 FPS, worst stall 128.9 -> 30-34 ms; hardware GPU locked at 60-61 FPS / 0.37-0.46 ms) and connected-DRM hybrid probe in runtime.cpp",
+        "Restarting a virtual machine at a different window size no longer bounces back to the sign-in screen.": "vm: verified Hyprland 0.57.2 and 0.56.2 compilation with RENDER_BEGIN stage hook and x86_64 KVM VM smoke pass",
+        "Files now unlocks BitLocker and encrypted drives reliably with either a password or 48-digit recovery key, in a cleaner borderless unlock sheet with plain error messages.": "hardware: verified live against UDisks2.Manager.ResolveDevice (dbus.String path), 48-digit recovery key normalization, 379/379 shell tests, and 8/8 Weston app smoke",
+        "Control panel lets you confirm Restart and Shut down with a second click right in the footer, and brings back the Pomodoro tab name, circular progress ring, and duration controls.": "hardware: verified live in Control Center on Book4 Edge + 379/379 shell tests (including bar-bluetooth) + 10/10 app-smoke-load + 0 anti-slop",
+        "Right-click menus in VS Code and Electron apps are back to a clean, compact size, and password dots and button labels in the keyring prompt are properly centred.": "hardware: verified visually on headless Weston 1:1 keyring render (keyring_after.png), GTK3 matugen template syntax, and 379/379 shell tests"
+      }
+    },
+    {
       "version": "1.3.4",
       "date": "2026-12-14",
       "changes": [
