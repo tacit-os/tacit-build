@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "1.3.6",
+      "date": "2026-12-15",
+      "changes": [
+        "Pinching to zoom on a trackpad in Thyris now zooms smoothly into the page without reflowing the layout, lets you pan around while zoomed without triggering back/forward swipes, and keeps Ctrl+ and Ctrl- as text/layout zoom.",
+        "Praxis Assistant now shares the same frosted wallpaper glass as Projects across every view and docked side panel.",
+        "Alt+Tab now opens a fast, borderless window switcher in most-recently-used order across spaces, and Super+S opens Search instead of dimming into an empty scratchpad (moved to Ctrl+Super+S).",
+        "Graphis removes leftover hairlines, borders, and colliding tab indicators, fixes Quick Open staying blank while a folder loads, widens text contrast hierarchy across apps without changing window backgrounds, and makes Apps search find LibreOffice and Google Docs when searching for Excel or Word."
+      ],
+      "verified": {
+        "Pinching to zoom on a trackpad in Thyris now zooms smoothly into the page without reflowing the layout, lets you pan around while zoomed without triggering back/forward swipes, and keeps Ctrl+ and Ctrl- as text/layout zoom.": "hardware: verified headless Weston CEFPAGE_PINCH=1 ./tools/cef-page pinch 15 (9/9 ALL_PASS: vvScale=1.6806, innerWidth=1920 unchanged, paraHeight=118 zero reflow, cursor anchor vvOffset=(550,288), 2-finger pan (777,437), pinch-out 1.0000, Ctrl+wheel 1.20 layout preserved, Ctrl+0 resets both) + 475/475 QML + 2/2 ctest + 119 fps scroll regression clean",
+        "Praxis Assistant now shares the same frosted wallpaper glass as Projects across every view and docked side panel.": "hardware: verified headless Weston RGBA parity over Ember wallpaper (frosted Assistant rail 0.702 / sheet 0.788 === Projects 0.702 / 0.788; solid 1.0/1.0) + verify:praxis 8/8 PASS (Contract 8 praxis-assistant-glass-parity) + 380/380 unit tests",
+        "Alt+Tab now opens a fast, borderless window switcher in most-recently-used order across spaces, and Super+S opens Search instead of dimming into an empty scratchpad (moved to Ctrl+Super+S).": "hardware: verified window-switcher.test.mjs 22/22 PASS, 3/3 lua-syntax, headless Weston 2/6/10-window symmetry renders (ux-critic 9.7/10 Pass 2), and 380/380 shell unit tests",
+        "Graphis removes leftover hairlines, borders, and colliding tab indicators, fixes Quick Open staying blank while a folder loads, widens text contrast hierarchy across apps without changing window backgrounds, and makes Apps search find LibreOffice and Google Docs when searching for Excel or Word.": "hardware: verified 9 before/after headless Weston Graphis/Settings/Activity PNGs (ux-critic 9.7/10), verify_ui_feel ui-apca-ink-hierarchy PASS (100/82/68/52), verify:apps-smoke 8/8 PASS, live stored.py search excel/word verified, and 380/380 unit tests"
+      }
+    },
+    {
       "version": "1.3.5",
       "date": "2026-12-15",
       "changes": [

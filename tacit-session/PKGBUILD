@@ -2,7 +2,7 @@
 # and win), the lock, idle and screen share settings, the "Tacit" session and Tacit's login screen.
 pkgname=tacit-session
 pkgver=0.3.0
-pkgrel=11
+pkgrel=12
 pkgdesc="Tacit: the Hyprland session"
 arch=('any')
 url="https://github.com/tacit-os/tacit-shell"
@@ -23,7 +23,7 @@ depends=('hyprland' 'hypridle' 'matugen' 'hyprlock' 'xdg-desktop-portal-hyprland
 makedepends=('git')
 install=tacit-session.install
 backup=('etc/xdg/kitty/kitty.conf')
-source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=3ce2f781aa3a7aea308fe63d3a9a048685c4d387")
+source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=c1ab9b296255f708786c5b88cb0ab2c0f17d3055")
 sha256sums=('SKIP')
 
 package() {
