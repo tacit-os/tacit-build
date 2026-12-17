@@ -3,7 +3,7 @@
 # and TACIT_BIN to these places and puts /usr/lib/tacit/bin first on PATH.
 pkgname=tacit-shell
 pkgver=0.3.0
-pkgrel=13
+pkgrel=14
 _cef=154.0.34
 pkgdesc="Tacit: the shell and its apps"
 arch=('aarch64' 'x86_64')
@@ -37,7 +37,7 @@ optdepends=('ydotool: Praxis typing into other windows (with ydotoold running an
             'easyeffects: the equaliser')
 makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools' 'python-numpy' 'python-pillow' 'wayland-protocols' 'libglvnd' 'patchelf' 'nlohmann-json' "tacit-cef-sdk=$_cef")
 # the commit the shell's repo had when this recipe was written; a release names a tag instead
-source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=18f1cd5be4e1dddfe5f211e8d842b663bdac13d8")
+source=("tacit-shell::git+https://github.com/tacit-os/tacit-shell.git#commit=3713e6bdc23b61832b7dd30c6a478d29d56f8053")
 sha256sums=('SKIP')
 install=tacit-shell.install
 options=('!debug')

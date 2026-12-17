@@ -2,6 +2,7 @@
 # list with a server in it
 post_install() {
 	_updates "$2"
+	_tacit_repo
 	_mirrors "$2"
 	_nvidia
 	_network
@@ -13,6 +14,14 @@ post_install() {
 }
 post_upgrade() {
 	post_install "$1" "$2"
+}
+# Ensure [tacit] points at the live package server if an earlier channel switch wrote the old 404 URL.
+_tacit_repo() {
+	local conf=/etc/pacman.conf
+	[ -f "$conf" ] && grep -q 'download\.tacitos\.co/repo/' "$conf" 2>/dev/null || return 0
+	sed -i -e 's|^\[tacit-beta\]$|[tacit]|' \
+		-e 's|https://download\.tacitos\.co/repo/\(stable\|beta\)/\$arch|https://tacit-packages-56470275759.europe-north1.run.app/$arch|g' \
+		"$conf" || true
 }
 # The updates' presets at the install, and at an update from before 1.0.2 (0.2.1-24): every tacit-session since applied
 # them at its own install or update, and applied again on each update they turned the background download back on for a
